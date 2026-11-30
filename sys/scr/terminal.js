@@ -95,7 +95,7 @@ document.addEventListener("DOMContentLoaded", function () {
             },
             {
                   line: "RECIEVING FILES",
-                  delay: 2550
+                  delay: ((Math.random() * 2000) + 1000)
             },
             {
                   line: "RECIEVED FILES",
@@ -173,6 +173,9 @@ document.addEventListener("DOMContentLoaded", function () {
           },
           get: {
             action: cmd_get
+          },
+          run: {
+            action: runFile
           },
           params: {
             response: "Testing.",
@@ -818,8 +821,11 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     async function runFile(file) {
-      if (file.toLowerCase() == "adminaccess") {
+      if (file.toLowerCase() == "adminaccess" || file.toLowerCase() == "aa" || file.toLowerCase() == "terminal" || file.toLowerCase() == "term") {
         window.open("../", "_blank", "popup=true" )
+      }
+      else {
+        printToTerminal("[err]: " + "<span style=\"color: orangered;\">" +errs.file_not_found.response.replace("<arg>", "'" + file + "'") + "</span>");
       }
     }
 

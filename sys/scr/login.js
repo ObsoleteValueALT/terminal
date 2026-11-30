@@ -7,8 +7,8 @@ document.addEventListener("DOMContentLoaded", function () {
   const fakeUser = document.getElementById("fakeUser");
   const fakePass = document.getElementById("fakePass");
 
-  let user = ""
-  let password = ""
+  let user = localStorage.getItem("loggedInUser");
+  let password = localStorage.getItem("loggedInPassword");
 
   let loginCount = 0
 
@@ -70,7 +70,9 @@ document.addEventListener("DOMContentLoaded", function () {
     localStorage.setItem("loggedInPassword", password);
     
     setTimeout(() => {
-        window.location.replace("sys");
+        //window.open("./sys/", "_blank", "popup=true" )
+        window.location.replace("../sys");
+        printToTerminal("[system-info]: Logged in as '" + user + "'.")
     }, 1000);
   }
 
@@ -160,8 +162,17 @@ document.addEventListener("DOMContentLoaded", function () {
 
       initLogin();
       fakeInput.textContent = "_VNet _sys:\\login.dll>" + realInput.value;
+      fakeUser.value = user;
+      fakePass.value = password;
 
-      function initLogin() {       
+      function initLogin() {   
+        if (user != null || user != "") {
+          console.log(user)
+          console.log
+          printToTerminal("[system-info]: Saved credentials detected.")
+          printToTerminal("[system-info]: Attempting login as user '" + user + "'.")
+          attemptLogin()
+        }    
         enableInput();
         function respond(input) {
           const sort = input.split(" ");
