@@ -547,11 +547,14 @@ document.addEventListener("DOMContentLoaded", function () {
       printToTerminal("[system-info]: Below are some helpful commands and a brief description regarding their function:");
       printToTerminal("• " + "help" + ": " + help_responses["help"].response);
       printToTerminal("• " + "cmds" + ": " + help_responses["cmds"].response);
+      printToTerminal("• " + "get" + ": " + help_responses["get"].response);
+      printToTerminal("• " + "run" + ": " + help_responses["run"].response);
       printToTerminal("• " + "info" + ": " + help_responses["info"].response);
       printToTerminal("• " + "errs" + ": " + help_responses["errs"].response);
       printToTerminal("• " + "update" + ": " + help_responses["update"].response);
       printToTerminal("• " + "scan" + ": " + help_responses["scan"].response);
       printToTerminal("• " + "logout" + ": " + help_responses["logout"].response);
+      printToTerminal("• " + "close" + ": " + help_responses["close"].response);
       printToTerminal("• " + "reboot" + ": " + help_responses["reboot"].response);
       printToTerminal("[system-info]: Furthermore, to learn more information about any other command, input '-h' as the argument in your input.")
     }
@@ -566,7 +569,7 @@ document.addEventListener("DOMContentLoaded", function () {
           printToTerminal("[system-info]: Logged out.");
           printToTerminal("[system-info]: Thank you for using the VarNet AdminAccess Remote Terminal System.");
           setTimeout(() => {
-            window.location.replace("../sys")
+            window.location.replace("..")
           }, 15000);
         }, 5700);
     }
