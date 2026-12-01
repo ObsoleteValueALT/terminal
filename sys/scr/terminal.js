@@ -39,7 +39,7 @@ document.addEventListener("DOMContentLoaded", function () {
               password: "AdminAccessGLOBAL"
           },
           fmccarty: {
-              name: "F. McCarty",
+              name: "Finnegan",
               password: "apateonas"
           }
         }
@@ -71,7 +71,7 @@ document.addEventListener("DOMContentLoaded", function () {
             },
             {
                   line: "ESTABLISHING CONNECTION TO VNET",
-                  delay: 500
+                  delay: ((Math.random() * 500) + 500)
             },
             {
                   line: "ESTABLISHED CONNECTION TO VNET",
@@ -87,7 +87,7 @@ document.addEventListener("DOMContentLoaded", function () {
             },
             {
                   line: "SYSTEM REGISTERED TO SERVER " + server,
-                  delay: 150
+                  delay: ((Math.random() * 500) + 150)
             },
             {
                   line: "LOGGING SYSTEM ACCESS TO SERVER " + server,
@@ -560,7 +560,7 @@ document.addEventListener("DOMContentLoaded", function () {
           printToTerminal("[system-info]: Logged out.");
           printToTerminal("[system-info]: Thank you for using the VarNet AdminAccess Remote Terminal System.");
           setTimeout(() => {
-            window.location.replace("..")
+            window.location.replace("../sys")
           }, 15000);
         }, 5700);
     }
