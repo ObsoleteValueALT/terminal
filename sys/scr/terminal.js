@@ -21,7 +21,7 @@ document.addEventListener("DOMContentLoaded", function () {
   let demo = false;
   let input_enabled = true;
 
-  let availUpdates = Math.floor(Math.random());
+  let availUpdates = Math.floor(Math.random() + Math.random() + Math.random());
 
   function printToTerminal(text) {
     const line = document.createElement("div");
