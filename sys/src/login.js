@@ -30,7 +30,7 @@ document.addEventListener("DOMContentLoaded", function () {
         password: "AdminAccessGLOBAL"
     },
     fmccarty: {
-        user: "F.McCarty",
+        user: "Finnegan",
         password: "apateonas"
     }
   }
@@ -96,6 +96,9 @@ document.addEventListener("DOMContentLoaded", function () {
         login: {
             action: attemptLogin
         },
+        close: {
+            action: cmd_close
+        },
         password: {
             action: managePassword
         },
@@ -106,6 +109,9 @@ document.addEventListener("DOMContentLoaded", function () {
     const help_responses = {
         login: {
             response: "Initate login with current credentials.",
+        },
+        close: {
+            response: "Close this terminal.",
         },
         user: {
             response: "Set current user for login.",
@@ -119,7 +125,7 @@ document.addEventListener("DOMContentLoaded", function () {
     };
       const errs = {
         unknown_command: {
-          response: "The term <cmd> is not recognized as the name of a command, function, script file, or operable program. Check the spelling of the name, or if a path was included, verify that the path is correct and try again.",
+          response: "The term <cmd> is not recognized as the name of a command, function, script file, or operable program. Check the spelling of the name, or if a path was included, verify that the path is correct and try again. NOTICE: Certain commands are disabled when the login sequence is active.",
           id: "0x0001"
         },
         file_not_found: {
@@ -264,6 +270,12 @@ document.addEventListener("DOMContentLoaded", function () {
       input_enabled = false;
       fakeInput.innerHTML = "";
       realInput.disabled = true;
+    }
+
+    function cmd_close() {
+      disableInput();
+       printToTerminal("[system-info]: Closing terminal...");
+       window.close()
     }
 });
 

@@ -152,6 +152,9 @@ document.addEventListener("DOMContentLoaded", function () {
           logout: {
             action: cmd_logout
           },
+          close: {
+            action: cmd_close
+          },
           cmds: {
             action: listCmds
           },
@@ -195,6 +198,9 @@ document.addEventListener("DOMContentLoaded", function () {
           },
           logout: {
             response: "Log out of this terminal.",
+          },
+          close: {
+            response: "Close this terminal.",
           },
           cmds: {
             response: "List every command available to this terminal."
@@ -563,6 +569,12 @@ document.addEventListener("DOMContentLoaded", function () {
             window.location.replace("../sys")
           }, 15000);
         }, 5700);
+    }
+
+    function cmd_close() {
+      disableInput();
+       printToTerminal("[system-info]: Closing terminal...");
+       window.close()
     }
 
     function cmd_update(cmd) {
