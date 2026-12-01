@@ -18,8 +18,9 @@
     </section>
     <script>
         window.open("./sys/login.html", "_blank", "popup=true" )
-        console.log("RemoteLink active.")
-        window.close()
+        setTimeout(() => {
+          window.close()
+        }, 50)
     </script>
 </body>
 </html>

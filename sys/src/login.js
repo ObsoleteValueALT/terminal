@@ -172,7 +172,7 @@ document.addEventListener("DOMContentLoaded", function () {
       fakePass.value = password;
 
       function initLogin() {   
-        if (user != null || user != "") {
+        if (user != null) {
           console.log(user)
           console.log
           printToTerminal("[system-info]: Saved credentials detected.")
