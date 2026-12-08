@@ -223,6 +223,9 @@ document.addEventListener("DOMContentLoaded", function () {
           get: {
             response: "Pull a file, operable program, or outside command from the VarNet System or an outside server socket.",
           },
+          run: {
+            response: "Run an operable program or outside command from the VarNet System or an outside server socket.",
+          },
           params: {
             response: "Developer command. Used to test command parameters.",
           },
