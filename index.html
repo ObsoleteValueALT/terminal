@@ -17,10 +17,13 @@
         
     </section>
     <script>
-        window.open("./sys/login.html", "_blank", "popup=true" )
-        setTimeout(() => {
-          window.close()
-        }, 50)
+        const terminal = window.open("./sys/login.html", "_blank", "popup=true" )
+        terminal.addEventListener('DOMContentLoaded', (_) => {
+            window.close()
+        })
+        terminal.addEventListener("unload", () => { 
+            window.close()
+        })
     </script>
 </body>
 </html>
