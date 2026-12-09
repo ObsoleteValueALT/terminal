@@ -10,7 +10,9 @@ document.addEventListener("DOMContentLoaded", function () {
   let user = localStorage.getItem("loggedInUser");
   let password = localStorage.getItem("loggedInPassword");
 
-  let loginCount = 0
+  const numAttempts = document.getElementById("numAttempts");
+  let loginAttempts = 5;
+  let lockedOut = localStorage.getItem("locked");
 
   let input_enabled = true;
 
@@ -46,15 +48,17 @@ document.addEventListener("DOMContentLoaded", function () {
     }
     else {
         if (logins[user]) {
-        printToTerminal("[system-info]: Username validated.");
-        if (logins[user].password == password) {
-                printToTerminal("[system-info]: Password validated.");
-                login();
-        }
-        else {
-            printToTerminal("[system-info]: Login failed.");
-            printToTerminal("[err]: Invalid password.")
-        }
+          printToTerminal("[system-info]: Username validated.");
+          if (logins[user].password == password) {
+                  printToTerminal("[system-info]: Password validated.");
+                  login();
+          }
+          else {
+              printToTerminal("[system-info]: Login failed.");
+              printToTerminal("[err]: Invalid password.")
+              loginAttempts-=1;
+              updateAttempts()
+          }
         }
         else {
             printToTerminal("[system-info]: Login failed.");
@@ -167,96 +171,126 @@ document.addEventListener("DOMContentLoaded", function () {
       };
 
       initLogin();
+      
       fakeInput.textContent = "_VNet _sys:\\login.dll>" + realInput.value;
       fakeUser.value = user;
       fakePass.value = password;
 
       function initLogin() {   
-        if (user != null) {
-          console.log(user)
-          console.log
-          printToTerminal("[system-info]: Saved credentials detected.")
-          printToTerminal("[system-info]: Attempting login as user '" + user + "'.")
-          attemptLogin()
-        }    
-        enableInput();
-        function respond(input) {
-          const sort = input.split(" ");
-          let cmd = sort[0].toLowerCase().trim();
-          if (cmd == "interlope") {
-            cmd = "INTERLOPE";
-          }
-          if (cmds[cmd]) {
-            
-            if (sort[1] == "-h") {
-              if (help_responses[cmd]) {
-                printToTerminal("[system-info]: " + help_responses[cmd].response);
+        updateAttempts()
+        if (lockedOut) {
+          loginAttempts = 0
+          updateAttempts()
+          lockout()
+          return
+        }
+        else {
+
+          if (user != null) {
+            console.log(user)
+            console.log
+            printToTerminal("[system-info]: Saved credentials detected.")
+            printToTerminal("[system-info]: Attempting login as user '" + user + "'.")
+            attemptLogin()
+          }    
+          enableInput();
+          function respond(input) {
+            const sort = input.split(" ");
+            let cmd = sort[0].toLowerCase().trim();
+            if (cmd == "interlope") {
+              cmd = "INTERLOPE";
+            }
+            if (cmds[cmd]) {
+              
+              if (sort[1] == "-h") {
+                if (help_responses[cmd]) {
+                  printToTerminal("[system-info]: " + help_responses[cmd].response);
+                }
+                else {
+                  printToTerminal(help_responses.default.response);
+                }
               }
               else {
-                printToTerminal(help_responses.default.response);
-              }
-            }
-            else {
-              if (cmds[cmd].response) {
-                printToTerminal("> " + cmds[cmd].response);
-              }
-              if (cmds[cmd].action) {
-                if (cmds[cmd].action.length == 1) {
-                  if (sort[1] == " " || sort[1] == "" || sort[1] == null) {
-                    
-                      printToTerminal("[err]: " + "<span style=\"color: orangered;\">" +errs.too_few_args.response.replace("<cmd>", "'" + cmd + "'").replace("<inp>", 0).replace("<req>", 1) + "</span>");
-                    
+                if (cmds[cmd].response) {
+                  printToTerminal("> " + cmds[cmd].response);
+                }
+                if (cmds[cmd].action) {
+                  if (cmds[cmd].action.length == 1) {
+                    if (sort[1] == " " || sort[1] == "" || sort[1] == null) {
+                      
+                        printToTerminal("[err]: " + "<span style=\"color: orangered;\">" +errs.too_few_args.response.replace("<cmd>", "'" + cmd + "'").replace("<inp>", 0).replace("<req>", 1) + "</span>");
+                      
+                    }
+                    else {
+                      cmds[cmd].action(sort[1]);
+                    }
                   }
                   else {
-                    cmds[cmd].action(sort[1]);
+                    cmds[cmd].action();
                   }
                 }
-                else {
-                  cmds[cmd].action();
-                }
               }
+            } else {
+              printToTerminal("[err]: " + "<span style=\"color: orangered;\">" +cmds.default.response.replace("<cmd>", "'" + cmd + "'") + "</span>");
             }
-          } else {
-            printToTerminal("[err]: " + "<span style=\"color: orangered;\">" +cmds.default.response.replace("<cmd>", "'" + cmd + "'") + "</span>");
+            window.scrollTo(0, terminal.scrollHeight);
           }
-          window.scrollTo(0, terminal.scrollHeight);
-        }
 
-        realInput.addEventListener("input", () => {
-          if (input_enabled) {
+          realInput.addEventListener("input", () => {
+            if (input_enabled) {
+                  if (!realInput.value.indexOf("password ")) {
+                      let numDots = realInput.value.substring(realInput.value.indexOf("password")+9).length
+                      let censored = "•".repeat(numDots)
+                      fakeInput.textContent = "_VNet _sys:\\login.dll>password " + censored;
+                  }
+                  else {
+                      fakeInput.textContent = "_VNet _sys:\\login.dll>" + realInput.value;
+                  }
+              }
+          });
+
+          realInput.addEventListener("keydown", function (e) {
+            if (e.key === "Enter") {
+              const input = realInput.value.trim();
+              if (input !== "") {
                 if (!realInput.value.indexOf("password ")) {
-                    let numDots = realInput.value.substring(realInput.value.indexOf("password")+9).length
-                    let censored = "•".repeat(numDots)
-                    fakeInput.textContent = "_VNet _sys:\\login.dll>password " + censored;
+                      let numDots = realInput.value.substring(realInput.value.indexOf("password")+9).length
+                      let censored = "•".repeat(numDots)
+                      printToTerminal("> password " + censored)
                 }
                 else {
-                    fakeInput.textContent = "_VNet _sys:\\login.dll>" + realInput.value;
+                  printToTerminal("> " + input);
                 }
+                respond(input);
+                realInput.value = "";
+                if (input_enabled) {
+                  fakeInput.textContent = "_VNet _sys:\\login.dll>" + realInput.value;
+                }
+                terminal.scrollTop = terminal.scrollHeight;
+                window.scrollTo(0, terminal.scrollHeight);
+              }
             }
-        });
+          });
+        }
+    }
+    
+    function updateAttempts() {
+      if (loginAttempts <= 0) {
+        lockout()
+        numAttempts.innerHTML  = ""
+      }
+      else {
+        numAttempts.innerHTML  = " ■".repeat(loginAttempts)
+      }
+    }
 
-        realInput.addEventListener("keydown", function (e) {
-          if (e.key === "Enter") {
-            const input = realInput.value.trim();
-            if (input !== "") {
-              if (!realInput.value.indexOf("password ")) {
-                    let numDots = realInput.value.substring(realInput.value.indexOf("password")+9).length
-                    let censored = "•".repeat(numDots)
-                    printToTerminal("> password " + censored)
-              }
-              else {
-                printToTerminal("> " + input);
-              }
-              respond(input);
-              realInput.value = "";
-              if (input_enabled) {
-                fakeInput.textContent = "_VNet _sys:\\login.dll>" + realInput.value;
-              }
-              terminal.scrollTop = terminal.scrollHeight;
-              window.scrollTo(0, terminal.scrollHeight);
-            }
-          }
-        });
+    function lockout() {
+      localStorage.clear()
+      localStorage.setItem("locked", true)
+      disableInput()
+      fakeInput.remove()
+      document.getElementById("creds").remove()
+      printToTerminal("[system-info]: You have been locked out of this terminal. Please contact your administrator or VarNet Certified Technician for assistance.")
     }
 
     function enableInput() {

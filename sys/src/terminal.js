@@ -12,6 +12,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
   let user = localStorage.getItem("loggedInUser");
   let pass = localStorage.getItem("loggedInPassword");
+  let lockedOut = localStorage.getItem("locked");
 
   let systemID = "_VNetAA:" + randHex(4) + "-" + randHex(4);
   let serverPort = Math.floor(Math.random() * 40000) + 10000;
@@ -117,6 +118,9 @@ document.addEventListener("DOMContentLoaded", function () {
         }
         else if (logins[user].password != pass) {
           window.location.replace("invalidLogin");
+        }
+        if (lockedOut) {
+          window.location.replace("login")
         }
         if (i < bootLines.length) {
           if (bootLines[i].line) {
